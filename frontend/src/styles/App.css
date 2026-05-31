@@ -1,8 +1,145 @@
 .app {
-  width: 100%;
-  height: 100%;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.nav-left,
+.nav-right {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.top-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 14px;
+  transition: background 0.2s ease;
+}
+
+.top-nav a:hover {
+  background: var(--surface-strong);
+}
+
+.theme-toggle,
+.btn-logout {
+  background: var(--surface-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover,
+.btn-logout:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.auth-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.page-content {
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.profile-page,
+.settings-page {
+  display: grid;
+  gap: 24px;
+}
+
+.profile-card,
+.settings-panel {
+  background: var(--surface-strong);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 24px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.profile-card p,
+.settings-panel p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.profile-details {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.profile-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.profile-detail strong {
+  color: var(--text);
+}
+
+.settings-section {
+  display: grid;
+  gap: 16px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.setting-item span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.setting-description {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.btn-primary {
+  width: max-content;
+  margin-top: 12px;
 }
