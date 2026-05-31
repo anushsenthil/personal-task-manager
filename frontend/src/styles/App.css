@@ -93,6 +93,55 @@
   line-height: 1.75;
 }
 
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn-suggestion {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid transparent;
+}
+
+.btn-suggestion:hover {
+  background: #4338ca;
+}
+
+.suggestion-panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.suggestion-panel h2 {
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.suggestion-text,
+.suggestion-hint,
+.suggestion-error {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.suggestion-text {
+  color: var(--text);
+}
+
+.suggestion-hint {
+  color: var(--muted);
+}
+
+.suggestion-error {
+  color: #e11d48;
+}
+
 .profile-details {
   display: grid;
   gap: 12px;

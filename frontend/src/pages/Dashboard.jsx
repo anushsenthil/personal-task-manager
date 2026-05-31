@@ -21,6 +21,26 @@ function Dashboard() {
     { id: 4, title: 'Fix critical bug', status: 'overdue', dueDate: '2026-05-20' },
     { id: 5, title: 'Prepare presentation', status: 'pending', dueDate: '2026-05-30' },
   ])
+  const [suggestion, setSuggestion] = useState('')
+  const [suggestionLoading, setSuggestionLoading] = useState(false)
+  const [suggestionError, setSuggestionError] = useState('')
+
+  const fetchSmartSuggestion = async () => {
+    setSuggestionLoading(true)
+    setSuggestionError('')
+    try {
+      const response = await fetch('/api/tasks/suggestions')
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not load suggestion')
+      }
+      setSuggestion(data.suggestion)
+    } catch (err) {
+      setSuggestionError(err.message || 'Request failed')
+    } finally {
+      setSuggestionLoading(false)
+    }
+  }
 
   const totalTasks = tasks.length
   const pendingTasks = tasks.filter(t => t.status === 'pending').length
@@ -66,6 +86,23 @@ function Dashboard() {
         >
           {showAddTask ? 'Cancel' : '+ Add New Task'}
         </button>
+        <button
+          className="btn-suggestion"
+          onClick={fetchSmartSuggestion}
+          disabled={suggestionLoading}
+        >
+          {suggestionLoading ? 'Thinking...' : 'Get Smart Suggestion'}
+        </button>
+      </div>
+
+      <div className="suggestion-panel">
+        <h2>AI Smart Suggestion</h2>
+        {suggestionError && <p className="suggestion-error">{suggestionError}</p>}
+        {suggestion ? (
+          <p className="suggestion-text">{suggestion}</p>
+        ) : (
+          <p className="suggestion-hint">Click the button above to generate a productivity suggestion from Google Mini.</p>
+        )}
       </div>
 
       {showAddTask && (

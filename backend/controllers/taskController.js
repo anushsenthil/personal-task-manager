@@ -89,3 +89,44 @@ export const getStats = (req, res) => {
     res.status(500).json({ error: 'Failed to fetch stats' })
   }
 }
+
+export const getAiSuggestion = async (req, res) => {
+  try {
+    const apiKey = process.env.GOOGLE_API_KEY
+    if (!apiKey) {
+      return res.status(500).json({ error: 'Missing Google API key' })
+    }
+
+    const tasks = Task.getAllTasks()
+    const taskList = tasks.map(task => `- ${task.title} [${task.status}] due ${task.dueDate}`).join('\n')
+    const prompt = `You are a productivity assistant. Given the user's current task list and statuses, provide one concise smart suggestion for the next best action or improvement. Do not include any markup or numbering.\n\nTask list:\n${taskList}`
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta2/models/gemini-mini:generate?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          prompt: {
+            text: prompt
+          },
+          temperature: 0.7,
+          maxOutputTokens: 250
+        })
+      }
+    )
+
+    const data = await response.json()
+    if (!response.ok) {
+      return res.status(response.status).json({ error: 'AI request failed', details: data })
+    }
+
+    const suggestion = data?.candidates?.[0]?.content || data?.output?.[0]?.content || 'No suggestion available.'
+    res.json({ suggestion: suggestion.trim() })
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ error: 'Failed to fetch AI suggestion' })
+  }
+}
