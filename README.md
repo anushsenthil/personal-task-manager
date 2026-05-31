@@ -40,6 +40,14 @@ GOOGLE_API_KEY=your_google_api_key_here
 ## Deployment
 See [DEPLOYMENT.md](./DEPLOYMENT.md) for deployment instructions for backend and frontend hosting.
 
+### One-service Deployment
+This project can be deployed as a single app with the backend serving the frontend build. The backend will serve static files from `frontend/dist` and respond to API requests at `/api`.
+
+- Build frontend: `cd frontend && npm run build`
+- Start backend: `cd backend && npm start`
+
+The backend includes a `postinstall` hook to build the frontend during deployment.
+
 ## Notes
 - The frontend uses `frontend/vite.config.js` to proxy `/api` requests to `http://localhost:5000` during development.
 - In production, configure the frontend to use the deployed backend URL directly.
