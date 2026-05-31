@@ -1,13 +1,52 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
+import AllTasks from './pages/AllTasks'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import ProtectedRoute from './components/ProtectedRoute'
 import './styles/App.css'
 
-function App() {
+function AppWrapper(){
   return (
-    <div className="app">
-      <Dashboard />
-    </div>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   )
 }
 
-export default App
+function App(){
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    try { localStorage.removeItem('currentUser') } catch (e) {}
+    navigate('/login')
+  }
+
+  const isAuth = (()=>{
+    try { return !!localStorage.getItem('currentUser') } catch (e) { return false }
+  })()
+
+  return (
+      <div className="app">
+        <nav className="top-nav">
+          <Link to="/">Dashboard</Link>
+          <Link to="/tasks">All Tasks</Link>
+          <div className="auth-links">
+            {!isAuth && <Link to="/login">Sign In</Link>}
+            {!isAuth && <Link to="/register">Register</Link>}
+            {isAuth && <button className="btn-logout" onClick={handleLogout}>Logout</button>}
+          </div>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/tasks" element={<ProtectedRoute><AllTasks /></ProtectedRoute>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+      </div>
+  )
+}
+export default AppWrapper

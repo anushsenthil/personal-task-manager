@@ -5,7 +5,14 @@ import TaskList from '../components/TaskList'
 import '../styles/Dashboard.css'
 
 function Dashboard() {
-  const [userName, setUserName] = useState('John Doe')
+  const [userName, setUserName] = useState(() => {
+    // Pick up current user name from localStorage when available
+    try {
+      return localStorage.getItem('currentUser') || 'John Doe'
+    } catch (e) {
+      return 'John Doe'
+    }
+  })
   const [showAddTask, setShowAddTask] = useState(false)
   const [tasks, setTasks] = useState([
     { id: 1, title: 'Complete project proposal', status: 'pending', dueDate: '2026-05-28' },
